@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vexora PvP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="موقع عربي لسيرفر Vexora PvP على SA-MP. يعرض البانر وعنوان السيرفر مع زر نسخ وخطوات الدخول والأطوار والقوانين. تصميم داكن بنفسجي.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&family=Orbitron:wght@800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+<header id="bar"></header>
+<script src="nav.js"></script>
+<div class="wrap">
+<div class="hero"><img class="banner" src="banner.jpg" alt="بانر Vexora PvP"></div>
+<div class="center">
+<h1>ادخل الحلبة وأثبت مهارتك</h1>
+<p>سيرفر مخصص للقتال بين اللاعبين (PvP): منافسة قوية، حركة سريعة، ولعب يعتمد على المهارة.</p>
+<div class="chips"><span>Deathmatch</span><span>Arenas</span><span>أنظمة مخصصة</span><span>عربي / English</span></div>
+<div class="actions"><a class="btn" href="https://discord.gg/XfTGcJhvjs" target="_blank" rel="noopener">انضم إلى Discord</a><a class="btn ghost" href="join.html">كيف تدخل</a></div>
+<div class="ip"><code id="ip"></code><button id="copy">نسخ العنوان</button></div>
+</div>
+
+<h2>من نحن</h2>
+<div class="panel">
+<p>هدفنا توفير بيئة ممتعة وتنافسية تختبر فيها مهاراتك، وتتحدى مقاتلين آخرين، وتستمتع بأنماط لعب متنوعة ضمن مجتمع ينمو باستمرار.</p>
+<p lang="en" dir="ltr" style="margin-top:14px">Vexora PvP is a deathmatch server focused on competitive combat, fast-paced action and skill-based gameplay. Test your skills, challenge other fighters and be part of a growing community.</p>
+<p style="margin-top:14px">اللغات: العربية والإنجليزية.</p>
+
+</div>
+
+<h2>أنظمتنا</h2>
+<div class="cards systems">
+<div class="card c1" data-tag="PVP"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><h3 dir="ltr">Arena &amp; Zone Fight</h3><p>قتالات في الساحات وعلى المناطق.</p></div>
+<div class="card c2" data-tag="1V1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M9.5 17.5 21 6V3h-3L6.5 14.5M5 14l5 5M19 14l-5 5"/></svg><h3 dir="ltr">Duel 1vs1</h3><p>مبارزة مباشرة بين لاعبين.</p></div>
+<div class="card c3" data-tag="CASH"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 10v4M18 10v4"/></svg><h3 dir="ltr">Red Money → Real Money</h3><p>تحويل Red Money إلى مال حقيقي. الشرح في <a href="guides.html" style="color:var(--amber)">صفحة الشروحات</a>.</p></div>
+</div>
+
+<h2>خدمات اللوبي</h2>
+<div class="npcs">
+<figure data-key="/duel"><img src="p-duel.jpg" alt="Duel NPC" loading="lazy"><figcaption><b dir="ltr">Duel</b><span>اكتب /duel للدخول</span></figcaption></figure>
+<figure data-key="/arena"><img src="p-arena.jpg" alt="Arenas NPC" loading="lazy"><figcaption><b dir="ltr">Arenas</b><span>اكتب /arena للدخول</span></figcaption></figure>
+<figure data-key="ALT"><img src="p-weapons.jpg" alt="Weapons NPC" loading="lazy"><figcaption><b dir="ltr">Weapons</b><span>اضغط ALT لعرض الأسلحة</span></figcaption></figure>
+<figure data-key="N"><img src="p-shop.jpg" alt="Shop NPC" loading="lazy"><figcaption><b dir="ltr">Shop</b><span>اضغط N لفتح المتجر</span></figcaption></figure>
+<figure data-key="N"><img src="p-medical.jpg" alt="Medical NPC" loading="lazy"><figcaption><b dir="ltr">Medical</b><span>اضغط N للعلاج والمستلزمات الطبية</span></figcaption></figure>
+<figure data-key="N"><img src="p-clothes.jpg" alt="Clothes NPC" loading="lazy"><figcaption><b dir="ltr">Clothes</b><span>اضغط N لتغيير الملابس</span></figcaption></figure>
+<figure data-key="N"><img src="p-stash.jpg" alt="Stash NPC" loading="lazy"><figcaption><b dir="ltr">Stash</b><span>اضغط N لفتح الخزنة</span></figcaption></figure>
+</div>
+
+<h2>متجر الأسلحة</h2>
+<div class="panel shop"><div class="gallery maps one"><figure><img src="wshop.jpg" alt="متجر الأسلحة: ثلاثة أسلحة بأسعار 100 و20 ألف و70 ألف" loading="lazy"></figure></div>
+<div class="prices" dir="ltr"><span><small>Pistol</small>$100</span><span><small>Deagle</small>$20K</span><span><small>Shotgun</small>$70K</span></div>
+<p>اذهب إلى شخصية Weapons في اللوبي واضغط ALT. اختر السلاح ثم BUY.</p></div>
+
+<h2>Zone Fight</h2>
+<div class="panel zone">
+<div class="gallery maps"><figure><img src="zone.jpg" alt="قتال داخل Red Zone" loading="lazy"><figcaption>Red Zone</figcaption></figure></div>
+<ul>
+<li>اقتل خصومك داخل Red Zone واكسب Dirty Cash.</li>
+<li>اغسل المال عند بوت Dirty Cash.</li>
+<li>نافس على لقب Red Zone Leader بعدد قتلاتك.</li>
+<li>لا يمكنك استعمال /lobby داخل المنطقة.</li>
+</ul>
+</div>
+
+<h2>خرائط Arena</h2>
+<div class="gallery maps">
+<figure><img src="m1.jpg" alt="خريطة Arena فوق السطح" loading="lazy"><figcaption>Arena 1</figcaption></figure>
+<figure><img src="m2.jpg" alt="خريطة Arena بين المباني" loading="lazy"><figcaption>Arena 2</figcaption></figure>
+</div>
+
+<h2>أجواء اللعب</h2>
+<div class="gallery">
+<figure><img src="s1.jpg" alt="لافتة الترحيب عند مدخل السيرفر"><figcaption>مدخل السيرفر</figcaption></figure>
+<figure><img src="s2.jpg" alt="مقاعد اللوبي وجدار Vexora PvP"><figcaption>اللوبي</figcaption></figure>
+<figure><img src="s3.jpg" alt="منصة المراكز الثلاثة الأولى"><figcaption>منصة المتصدرين</figcaption></figure>
+</div>
+
+<h2>استكشف الموقع</h2>
+<div class="cards">
+<a class="card c1" href="modes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4"/></svg><h3>الأنظمة</h3><p>Arena وDuel والمزيد.</p></a>
+<a class="card c2" href="join.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/><circle cx="12" cy="12" r="10"/></svg><h3>كيف تدخل</h3><p>ثلاث خطوات للاتصال بالسيرفر.</p></a>
+<a class="card c3" href="rules.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>القوانين</h3><p>اقرأها قبل دخول الحلبة.</p></a>
+</div>
+<h2>المطوّر</h2>
+<div class="panel dev"><div class="avatar" aria-hidden="true">K</div><div><h3>karasko_v2</h3><p>مطوّر Vexora PvP</p></div>
+<a class="btn" href="https://www.tiktok.com/@karasko_v2" target="_blank" rel="noopener">صفحة TikTok</a></div>
+<footer>© <span id="year"></span> Vexora PvP</footer>
+</div>
+<script>
+// عدّل معلومات السيرفر من هنا
+const CONFIG={
+  ip:"51.38.33.1:7098"
+};
+const $=id=>document.getElementById(id);
+$("ip").textContent=CONFIG.ip;
+$("year").textContent=new Date().getFullYear();
+$("copy").onclick=async e=>{
+  try{await navigator.clipboard.writeText(CONFIG.ip);e.target.textContent="تم النسخ ✓"}
+  catch{getSelection().selectAllChildren($("ip"));e.target.textContent="انسخ النص المحدد"}
+  setTimeout(()=>e.target.textContent="نسخ العنوان",2000);
+};
+</script>
+
+</body>
+</html>

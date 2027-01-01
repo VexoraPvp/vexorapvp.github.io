@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قوانين Vexora PvP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&family=Orbitron:wght@800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+<header id="bar"></header>
+<script src="nav.js"></script>
+<div class="wrap">
+<div class="head"><h1>قوانين السيرفر</h1><p>دخولك إلى السيرفر يعني موافقتك على هذه القوانين.</p></div>
+<div class="hero" style="margin-top:18px"><img class="banner" src="rules.jpg" alt="ملصق قوانين Vexora PvP"></div>
+<input type="search" id="q" placeholder="ابحث في القوانين / Search" aria-label="ابحث في القوانين">
+<div id="list"></div>
+<p id="none" hidden>لا توجد قاعدة بهذه الكلمة.</p>
+<footer>Vexora PvP</footer>
+</div>
+<script>
+// [العنوان بالعربية، الشرح، Title, Text]
+const RULES=[
+ [
+  "القتال العادل والروح الرياضية",
+  "العب بنزاهة في كل القتالات، واحترم شروط المبارزة، وتجنب السلوك السام.",
+  "Fair Combat & Sportsmanship",
+  "Play fairly during all fights, respect duel terms, and avoid toxic behavior."
+ ],
+ [
+  "ممنوع Stream Sniping",
+  "لا تتعقب اللاعبين أو تستهدفهم عبر البث المباشر أو وسائل تواصل خارجية.",
+  "No Stream Sniping",
+  "Do not track or target players using livestreams, broadcasts, or external communications."
+ ],
+ [
+  "ممنوع استغلال الثغرات",
+  "لا تلغِ الحركات (animations) ولا تستغل الأخطاء أو الـ glitch للحصول على أفضلية في القتال.",
+  "No Glitching / Exploiting",
+  "Do not cancel animations, abuse bugs, or use glitching for combat advantage."
+ ],
+ [
+  "ممنوع القتل العشوائي (RDM)",
+  "يمنع منعًا باتًا قتل اللاعبين أو مهاجمتهم أو إيذاؤهم دون سبب PvP صحيح.",
+  "No Random Deathmatch (RDM)",
+  "Killing, attacking, or harming players without a valid PVP reason is strictly prohibited."
+ ],
+ [
+  "ممنوع القتل بالمركبات (VDM)",
+  "لا يسمح باستخدام المركبات لإصابة اللاعبين أو قتلهم عمدًا.",
+  "No Vehicle Deathmatch (VDM)",
+  "Using vehicles to intentionally injure or kill players is not allowed."
+ ],
+ [
+  "اللعب النظيف والاحترام",
+  "حافظ على اللعب النظيف والروح الرياضية، وتجنب الاستغلال والغش.",
+  "Fair Play & Respect",
+  "Value fair play, sportsmanship, and avoid exploiting or cheating."
+ ],
+ [
+  "ممنوع القتل عند الظهور (SK)",
+  "لا تهاجم اللاعبين في نقاط الظهور أو المناطق الآمنة مباشرة بعد ظهورهم.",
+  "No Spawn Killing (SK)",
+  "Do not attack players at spawn points or safe zones immediately after spawning."
+ ],
+ [
+  "ممنوع الخروج أثناء القتال",
+  "يمنع منعًا باتًا قطع الاتصال أثناء القتال أو لتفادي الموت.",
+  "No Combat Logging",
+  "Disconnecting during active combat or to avoid dying is strictly forbidden."
+ ],
+ [
+  "ممنوع الهاك والبرامج الخارجية",
+  "الغش أو الـ aimbot أو البرامج الخارجية أو السكربتات غير مسموحة.",
+  "No Hacking or Third-Party Software",
+  "Using cheats, aimbots, third-party software, or scripts is not tolerated."
+ ],
+ [
+  "احترم جميع اللاعبين",
+  "السلوك السام والمضايقة والتمييز والاستفزاز المفرط غير مسموحة.",
+  "Respect All Players",
+  "Toxicity, harassment, discrimination, and excessive trolling are not tolerated."
+ ],
+ [
+  "قرارات الإدارة",
+  "احترم طاقم الإدارة واتبع تعليماتهم، وافتح تذكرة دعم لأي خلاف.",
+  "Staff Decisions",
+  "Respect staff members and follow their instructions. Support ticket for any disputes."
+ ]
+];
+const list=document.getElementById("list");
+function show(q){
+  list.textContent="";
+  RULES.forEach((r,i)=>{
+    if(!r.join(" ").toLowerCase().includes(q))return;
+    const d=document.createElement("article");d.className="rule num";d.dataset.n=i+1;
+    const h=document.createElement("h3");h.textContent=r[0];
+    const p=document.createElement("p");p.textContent=r[1];
+    const en=document.createElement("small");en.lang="en";en.dir="ltr";en.textContent=r[2]+": "+r[3];
+    d.append(h,p,en);list.append(d);
+  });
+  document.getElementById("none").hidden=list.children.length>0;
+}
+document.getElementById("q").oninput=e=>show(e.target.value.trim().toLowerCase());
+show("");
+</script>
+</body>
+</html>

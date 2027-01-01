@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أوامر Vexora PvP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&family=Orbitron:wght@800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+<header id="bar"></header>
+<script src="nav.js"></script>
+<main class="wrap">
+<div class="head"><h1>أوامر اللاعبين</h1><p>اضغط على أي أمر لنسخه.</p></div>
+<input type="search" id="q" placeholder="ابحث: duel، سيارة، مال" aria-label="ابحث في الأوامر">
+<div id="list"></div><p id="none" hidden>لا يوجد أمر بهذه الكلمة.</p>
+<script>
+const CMDS=[["أساسية", [["/help", "قائمة المساعدة بأهم الأوامر"], ["/rules", "عرض قوانين السيرفر والمرور"], ["/stats", "عرض إحصائيات حسابك"], ["/settings", "إعداداتك مثل مؤشر الإصابة"], ["/serverstats", "إحصائيات السيرفر"], ["/time", "عرض الوقت (تحتاج ساعة من متجر 24/7)"], ["/id [الاسم أو ID]", "البحث عن لاعب"], ["/changepass", "تغيير كلمة السر"], ["/updates", "عرض آخر التحديثات"], ["/motd", "رسالة اليوم"], ["/afk [ID]", "معرفة هل اللاعب غائب"], ["/kill", "الانتحار"], ["/stuck", "عند تعلّق شخصيتك"]]], ["PvP والساحات", [["/duel", "طلب مبارزة (عند شخصية المبارزة NPC)"], ["/acceptduel", "قبول طلب المبارزة"], ["/denyduel", "رفض طلب المبارزة"], ["/arena", "دخول الساحة (عند نقطة الساحة)"], ["/score", "نقاطك والوقت المتبقي داخل الساحة"], ["/privdm", "إنشاء أو إدارة ديت ماتش خاص"], ["/leaveprivdm", "الخروج من الديت ماتش الخاص"], ["/lobby", "الرجوع للوبي (ممنوع داخل Red Zone)"], ["/top", "قائمة المتصدرين"], ["/claimzone", "الاستيلاء على Yellow Zone (رتبة 5+ في العصابة، قرب العلم)"], ["/claimbag", "أخذ حقيبة داخل Red Zone"], ["/loot [ID]", "نهب لاعب قريب"]]], ["الدردشة", [["/pm [ID] [الرسالة]", "رسالة خاصة"], ["/blockpm", "حظر الرسائل الخاصة"], ["/o [النص]", "دردشة عامة OOC"], ["/b [النص]", "دردشة OOC قريبة"], ["/s [النص]", "صراخ"], ["/l [النص]", "صوت منخفض"], ["/w [ID] [النص]", "همس"], ["/me [الفعل]", "وصف فعل شخصيتك"], ["/do [الوصف]", "وصف ما حولك"], ["/newb [السؤال]", "دردشة المبتدئين"], ["/v [النص]", "دردشة VIP (تحتاج اشتراك، والأمر /vip)"]]], ["البلاغات والمساعدة", [["/rdm [ID]", "التبليغ عن قتل عشوائي"], ["/helpme [الطلب]", "طلب مساعدة من Helper"], ["/cr", "إغلاق بلاغك المفتوح"], ["/admins", "الإداريون المتصلون"], ["/helpers", "المساعدون المتصلون"]]], ["المال والمتاجر", [["/pay [ID] [المبلغ]", "إعطاء مال للاعب"], ["/bank", "خدمات البنك"], ["/deposit", "إيداع المال"], ["/atm", "استعمال الصراف"], ["/exchange", "متجر الماس (Diamonds)"], ["/charity [info|health|armor]", "التبرع لكل السيرفر"], ["/buy", "الشراء من داخل محل"], ["/sell [ID] [الغرض]", "البيع للاعب قريب"], ["/give [ID] [الغرض]", "إعطاء غرض للاعب قريب"], ["/dicebet [ID] [المبلغ]", "رهان نرد داخل الكازينو"], ["/washmoney", "غسل المال القذر في المصنع"]]], ["الحقيبة والأغراض", [["/inv", "فتح المخزون"], ["/backpack [wear|balance|deposit|withdraw]", "التحكم في حقيبة الظهر"], ["/use [bandage|medkit|repairkit|Vest|Helmet]", "استعمال غرض"], ["/drop [الغرض]", "رمي غرض"], ["/mask", "لبس القناع"], ["/boombox [place|pickup|play]", "مكبر الصوت"], ["/frevive [ID]", "إنعاش لاعب (تحتاج ضمادة)"]]], ["المركبات", [["/v", "قائمة أوامر مركبتك (/vehicle)"], ["/engine", "تشغيل أو إطفاء المحرك"], ["/seatbelt", "حزام الأمان أو الخوذة"], ["/findcar", "تحديد مكان سيارتك"], ["/givekeys [ID]", "إعطاء مفاتيح"], ["/takekeys [ID]", "استرجاع المفاتيح"], ["/sellcar [ID] [المبلغ]", "بيع سيارة"], ["/colorcar [c1] [c2]", "تغيير لون السيارة"], ["/upgradevehicle [stash|neon|plate]", "ترقية السيارة"], ["/eject [ID]", "إنزال راكب"]]], ["المنازل والأعمال", [["/buyhouse", "شراء منزل"], ["/sellhouse [ID] [المبلغ]", "بيع منزلك"], ["/lock", "قفل أو فتح الباب"], ["/stash [balance|deposit|withdraw]", "خزنة المنزل"], ["/furniture", "أثاث المنزل"], ["/renthouse", "استئجار منزل"], ["/buybiz", "شراء محل تجاري"], ["/bwithdraw [المبلغ]", "سحب من أرباح المحل"], ["/buygarage", "شراء مرآب"]]], ["العصابات والفصائل", [["/gang [الخيار]", "إدارة العصابة"], ["/f [النص]", "دردشة العصابة"], ["/gmembers", "أعضاء العصابة المتصلون"], ["/turfs", "عرض المناطق"], ["/capture", "الاستيلاء على نقطة"], ["/faction [الخيار]", "إدارة الفصيل"], ["/r [النص]", "راديو الفصيل"], ["/accept [الخيار]", "قبول عرض (دعوة، بيع، رهان...)"]]], ["الوظائف", [["/jobhelp", "مساعدة الوظائف"], ["/skills", "مستوى مهاراتك"], ["/findjob", "البحث عن وظيفة"], ["/quitjob [1|2]", "ترك الوظيفة"], ["/fish", "الصيد"], ["/sellfish", "بيع السمك"], ["/mine", "التعدين"], ["/locate", "تحديد الأماكن (تحتاج GPS)"], ["/cancelcp", "إلغاء نقطة التتبع"]]], ["الحركات", [["/animlist", "قائمة كل الحركات"], ["/dance", "رقص"], ["/sit", "جلوس"], ["/lay", "استلقاء"], ["/handsup", "رفع اليدين"], ["/wave", "تلويح"], ["/laugh", "ضحك"], ["/stopanim", "إيقاف الحركة"]]]];
+const list=document.getElementById("list");
+function show(q){
+  list.textContent="";
+  for(const [cat,items] of CMDS){
+    const found=items.filter(i=>(cat+" "+i.join(" ")+" "+(window.EN?[cat,...i].map(x=>window.EN[x]||"").join(" "):"")).toLowerCase().includes(q));
+    if(!found.length)continue;
+    const d=document.createElement("details");d.className="rule";d.open=!!q||!list.children.length;
+    const s=document.createElement("summary");s.textContent=cat+" ("+found.length+")";d.append(s);
+    for(const [c,t] of found){
+      const b=document.createElement("button");b.className="cmd";
+      const code=document.createElement("code");code.textContent=c;code.dir="auto";
+      const span=document.createElement("span");span.textContent=t;
+      b.append(code,span);
+      b.onclick=async()=>{try{await navigator.clipboard.writeText(c.split(" ")[0]);span.textContent="تم النسخ ✓"}catch{getSelection().selectAllChildren(code)}setTimeout(()=>span.textContent=t,1500)};
+      d.append(b);
+    }
+    list.append(d);
+  }
+  document.getElementById("none").hidden=list.children.length>0;
+}
+document.getElementById("q").oninput=e=>show(e.target.value.trim().toLowerCase());
+show("");
+</script>
+<footer>Vexora PvP</footer>
+</main>
+</body>
+</html>
